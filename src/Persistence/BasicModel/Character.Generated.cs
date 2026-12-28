@@ -149,6 +149,27 @@ public partial class Character : MUnique.OpenMU.DataModel.Entities.Character, II
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="BotCompanions" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("botCompanions")]
+    public ICollection<BotCompanion> RawBotCompanions { get; } = new List<BotCompanion>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.BotCompanion> BotCompanions
+    {
+        get => base.BotCompanions ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.BotCompanion, BotCompanion>(this.RawBotCompanions);
+        protected set
+        {
+            this.BotCompanions.Clear();
+            foreach (var item in value)
+            {
+                this.BotCompanions.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="CharacterClass" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("characterClass")]

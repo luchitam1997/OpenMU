@@ -139,6 +139,11 @@ public sealed class ItemPickupHandler
             return false;
         }
 
+        if (drop is DroppedItem valuable && this.IsLeftToCompanion(valuable))
+        {
+            return false;
+        }
+
         if (this._config!.PickAllItems)
         {
             return true;
@@ -160,6 +165,32 @@ public sealed class ItemPickupHandler
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Determines whether a bot leaves the item to the player it accompanies: valuable items for a
+    /// moment, so he can take them first; and as a comrade, excellent and ancient gear he can wear for good.
+    /// </summary>
+    private bool IsLeftToCompanion(DroppedItem drop)
+    {
+        var item = drop.Item;
+        var isRareGear = item.IsExcellent() || item.IsAncient();
+        if ((!isRareGear && !IsJewel(item))
+            || Bots.BotCompanionship.GetActive(this._player) is not { MayLootFreely: false } companionship
+            || Bots.BotCompanionPlugIn.GetConfiguration(this._player.GameContext) is not { } configuration)
+        {
+            return false;
+        }
+
+        if (drop.Age < configuration.LootCourtesy)
+        {
+            return true;
+        }
+
+        return isRareGear
+               && configuration.GetLevel(companionship.Affinity) >= Bots.BotCompanionLevel.Comrade
+               && (this._player.Party?.PartyMaster as Player)?.SelectedCharacter?.CharacterClass is { } characterClass
+               && item.Definition?.QualifiedCharacters.Contains(characterClass) == true;
     }
 
     /// <summary>

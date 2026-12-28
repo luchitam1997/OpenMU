@@ -269,6 +269,12 @@ public class Character
     [MemberOfAggregate]
     public virtual ICollection<WaitingItem> WaitingItems { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the server-side bots which are companions of this character.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<BotCompanion> BotCompanions { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

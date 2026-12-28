@@ -3582,5 +3582,158 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("TestRunInvalidDelayFormat", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is your companion now. See all with /companion..
+        /// </summary>
+        public static string BotCompanionAdded {
+            get {
+                return ResourceManager.GetString("BotCompanionAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} can't become your companion, you already have {1}. Remove one with /companion remove and its name..
+        /// </summary>
+        public static string BotCompanionsFull {
+            get {
+                return ResourceManager.GetString("BotCompanionsFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is closer to you now: {1}..
+        /// </summary>
+        public static string BotCompanionLevelReached {
+            get {
+                return ResourceManager.GetString("BotCompanionLevelReached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is already in your party..
+        /// </summary>
+        public static string BotCompanionAlreadyInParty {
+            get {
+                return ResourceManager.GetString("BotCompanionAlreadyInParty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the party master can call a companion..
+        /// </summary>
+        public static string BotCompanionNeedsPartyMaster {
+            get {
+                return ResourceManager.GetString("BotCompanionNeedsPartyMaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} can't come, your party is full..
+        /// </summary>
+        public static string BotCompanionPartyFull {
+            get {
+                return ResourceManager.GetString("BotCompanionPartyFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bot companions are not enabled on this server..
+        /// </summary>
+        public static string BotCompanionsDisabled {
+            get {
+                return ResourceManager.GetString("BotCompanionsDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have no companions yet. Invite a bot to your party..
+        /// </summary>
+        public static string BotCompanionsEmpty {
+            get {
+                return ResourceManager.GetString("BotCompanionsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1} ({2}), in {3}.
+        /// </summary>
+        public static string BotCompanionOnline {
+            get {
+                return ResourceManager.GetString("BotCompanionOnline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1} ({2}), offline.
+        /// </summary>
+        public static string BotCompanionOffline {
+            get {
+                return ResourceManager.GetString("BotCompanionOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not your companion..
+        /// </summary>
+        public static string BotCompanionUnknown {
+            get {
+                return ResourceManager.GetString("BotCompanionUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is no longer your companion..
+        /// </summary>
+        public static string BotCompanionRemoved {
+            get {
+                return ResourceManager.GetString("BotCompanionRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use /companion to see your companions, or /companion remove and a name..
+        /// </summary>
+        public static string BotCompanionUsage {
+            get {
+                return ResourceManager.GetString("BotCompanionUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Acquaintance.
+        /// </summary>
+        public static string BotCompanionLevelAcquaintance {
+            get {
+                return ResourceManager.GetString("BotCompanionLevelAcquaintance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Companion.
+        /// </summary>
+        public static string BotCompanionLevelCompanion {
+            get {
+                return ResourceManager.GetString("BotCompanionLevelCompanion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comrade.
+        /// </summary>
+        public static string BotCompanionLevelComrade {
+            get {
+                return ResourceManager.GetString("BotCompanionLevelComrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soulmate.
+        /// </summary>
+        public static string BotCompanionLevelSoulmate {
+            get {
+                return ResourceManager.GetString("BotCompanionLevelSoulmate", resourceCulture);
+            }
+        }
     }
 }

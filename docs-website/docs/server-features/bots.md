@@ -581,6 +581,54 @@ post chances are 30 % by default, so not every opened event or invasion gets a
 post. Bots post only while the `/post` command is enabled on the server, and
 their messages look exactly like a player's post.
 
+### Companions
+
+With the separate *Bot companions* plugin (off by default), a bot is more than a
+passing party member. Every bot which joins the party of a player is added to the
+companions of the character, up to eight. They are saved with the character, so
+they are still there after a restart of the server.
+
+How close the two are is the *affinity*, from 0 to 100. It grows by playing
+together, and never shrinks because the player was away:
+
+| What happened | Affinity |
+|---|---|
+| The party killed 40 monsters, with the player and the bot on the same map | +1 |
+| The party killed a boss (by default the golden monsters, the Red Dragon and the White Wizard) | +3 |
+| The player and the bot finished a mini game together | +3 |
+| The bot died in the party of the player, outside of a mini game | -1 |
+
+| Level | From | What it brings |
+|---|---|---|
+| Acquaintance | 0 | the bot leaves jewels, excellent and ancient items to the player for ten seconds |
+| Companion | 20 | it comes when it's called, and follows orders |
+| Comrade | 50 | it doesn't take excellent and ancient gear the character of the player can wear at all |
+| Soulmate | 80 | no further effect yet |
+
+**Calling a companion.** Whisper `come` (or `đến đây`) to it. It joins the party and
+then travels to its leader like every bot in a party, also from another map. It has
+to be on the same game server, and a bot in the middle of an errand or an event
+declines.
+
+**Orders** are given in the party chat by the player who leads the party. A
+message is an order when it has nothing else in it, except for names of bots:
+`follow` is meant for all companions, `follow Aldor` only for one.
+
+| Order | Words | What the bot does |
+|---|---|---|
+| Follow | `follow`, `retreat`, `theo`, `rút` | stays next to the player without attacking |
+| Fight | `fight`, `attack`, `đánh`, `tấn công` | fights near the player again |
+| Hold | `hold`, `stay`, `giữ chỗ`, `đứng đây` | stays where it is and fights what comes near, until the player leaves the map |
+| Loot | `loot`, `pick up`, `nhặt đồ` | picks up everything at once, until it leaves the party |
+
+All words, lines and numbers are part of the plugin's configuration. Diacritics don't
+matter, so `den day` works as well as `đến đây`. The chat command `/companion` lists
+the companions with their level and where they are, and `/companion remove <name>`
+removes one.
+
+Resetting the bots deletes them, so the companions of the players stay offline
+afterwards and have to be removed.
+
 ### Keeping itself alive
 
 The engine's attribute system is not thread-safe, and a lost race can corrupt a

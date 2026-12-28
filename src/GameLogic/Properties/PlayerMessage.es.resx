@@ -1318,4 +1318,55 @@ Extensiones de inventario: {18}</value>
   <data name="MossMerchantRareReward" xml:space="preserve">
     <value>¡{0} ha ganado un objeto raro de Moss el Jugador!</value>
   </data>
+  <data name="BotCompanionAdded" xml:space="preserve">
+    <value>{0} es ahora tu compañero. Míralos todos con /companion.</value>
+  </data>
+  <data name="BotCompanionsFull" xml:space="preserve">
+    <value>{0} no puede ser tu compañero, ya tienes {1}. Elimina uno con /companion remove y su nombre.</value>
+  </data>
+  <data name="BotCompanionLevelReached" xml:space="preserve">
+    <value>{0} es más cercano a ti ahora: {1}.</value>
+  </data>
+  <data name="BotCompanionAlreadyInParty" xml:space="preserve">
+    <value>{0} ya está en tu grupo.</value>
+  </data>
+  <data name="BotCompanionNeedsPartyMaster" xml:space="preserve">
+    <value>Solo el líder del grupo puede llamar a un compañero.</value>
+  </data>
+  <data name="BotCompanionPartyFull" xml:space="preserve">
+    <value>{0} no puede venir, tu grupo está lleno.</value>
+  </data>
+  <data name="BotCompanionsDisabled" xml:space="preserve">
+    <value>Los compañeros bot no están activados en este servidor.</value>
+  </data>
+  <data name="BotCompanionsEmpty" xml:space="preserve">
+    <value>Aún no tienes compañeros. Invita a un bot a tu grupo.</value>
+  </data>
+  <data name="BotCompanionOnline" xml:space="preserve">
+    <value>{0}: {1} ({2}), en {3}</value>
+  </data>
+  <data name="BotCompanionOffline" xml:space="preserve">
+    <value>{0}: {1} ({2}), desconectado</value>
+  </data>
+  <data name="BotCompanionUnknown" xml:space="preserve">
+    <value>{0} no es tu compañero.</value>
+  </data>
+  <data name="BotCompanionRemoved" xml:space="preserve">
+    <value>{0} ya no es tu compañero.</value>
+  </data>
+  <data name="BotCompanionUsage" xml:space="preserve">
+    <value>Usa /companion para ver tus compañeros, o /companion remove y un nombre.</value>
+  </data>
+  <data name="BotCompanionLevelAcquaintance" xml:space="preserve">
+    <value>Conocido</value>
+  </data>
+  <data name="BotCompanionLevelCompanion" xml:space="preserve">
+    <value>Compañero</value>
+  </data>
+  <data name="BotCompanionLevelComrade" xml:space="preserve">
+    <value>Camarada</value>
+  </data>
+  <data name="BotCompanionLevelSoulmate" xml:space="preserve">
+    <value>Alma gemela</value>
+  </data>
 </root>

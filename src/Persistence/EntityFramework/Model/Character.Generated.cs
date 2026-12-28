@@ -75,6 +75,15 @@ internal partial class Character : MUnique.OpenMU.DataModel.Entities.Character, 
     public override ICollection<MUnique.OpenMU.DataModel.Entities.WaitingItem> WaitingItems => base.WaitingItems ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.WaitingItem, WaitingItem>(this.RawWaitingItems);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="BotCompanions" />.
+    /// </summary>
+    public ICollection<BotCompanion> RawBotCompanions { get; } = new EntityFramework.List<BotCompanion>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.BotCompanion> BotCompanions => base.BotCompanions ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.BotCompanion, BotCompanion>(this.RawBotCompanions);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="CharacterClass"/>.
     /// </summary>
     public Guid? CharacterClassId { get; set; }

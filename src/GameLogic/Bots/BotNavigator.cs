@@ -1227,7 +1227,9 @@ internal sealed class BotNavigator : AsyncDisposable
             return;
         }
 
-        var monsterNearLeader = map.GetAttackablesInRange(leader.Position, HuntingRange)
+        // A companion which was told to follow doesn't fight, so nothing keeps it away from its leader.
+        var monsterNearLeader = BotCompanionship.GetActive(this._player)?.Order != BotCompanionOrder.Follow
+            && map.GetAttackablesInRange(leader.Position, HuntingRange)
             .OfType<Monster>()
             .Any(m => m.IsAlive && !m.IsAtSafezone() && m.SummonedBy is null && CombatHandler.IsSafeTarget(this._player, m.Definition));
         if (monsterNearLeader && distanceToLeader <= FollowerLeashDistance)
@@ -1251,6 +1253,29 @@ internal sealed class BotNavigator : AsyncDisposable
 
         this._hasDestination = false;
         this._emptyGroundSince = null;
+    }
+
+    /// <summary>
+    /// Keeps the bot at the place its human companion told it to hold.
+    /// </summary>
+    /// <param name="map">The map of the bot.</param>
+    /// <param name="position">The place.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    internal async ValueTask HoldPositionAsync(GameMap map, Point position, CancellationToken cancellationToken)
+    {
+        this._player.HuntingOrigin = position;
+        this._hasDestination = false;
+        this._emptyGroundSince = null;
+
+        // Like next to a leader: a fight in the hunting range of the place isn't interrupted by walking back.
+        var monsterNearby = map.GetAttackablesInRange(position, HuntingRange)
+            .OfType<Monster>()
+            .Any(m => m.IsAlive && !m.IsAtSafezone() && m.SummonedBy is null && CombatHandler.IsSafeTarget(this._player, m.Definition));
+        var distance = this._player.GetDistanceTo(position);
+        if (distance > FollowerLeashDistance || (!monsterNearby && distance > PartyRegroupDistance))
+        {
+            await this.TravelTowardAsync(map, position, cancellationToken).ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -1644,6 +1669,10 @@ internal sealed class BotNavigator : AsyncDisposable
             leaderToFollow = null;
         }
 
+        // A companion which was told to hold its place is tethered to that place instead of its leader.
+        var companionship = BotCompanionship.GetActive(this._player);
+        var heldPosition = leaderToFollow is not null ? companionship?.GetHeldPosition(map, leaderToFollow) : null;
+
         var isTetheredToLeader = leaderToFollow is not null
             && ReferenceEquals(leaderToFollow.CurrentMap, map)
             && !inSafezone;
@@ -1662,7 +1691,7 @@ internal sealed class BotNavigator : AsyncDisposable
         // make the bot stand in town swinging at monsters just outside (which it can't damage from a safezone) -
         // it should simply walk out of town instead.
         this._player.HuntingOrigin = isTetheredToLeader
-            ? leaderToFollow!.Position
+            ? heldPosition ?? leaderToFollow!.Position
             : inSafezone && this._hasDestination ? this._destination : this._player.Position;
 
         // Watchdog bookkeeping: remember when the bot last actually changed position.
@@ -1695,7 +1724,7 @@ internal sealed class BotNavigator : AsyncDisposable
             this._emptyGroundSince = null;
             if (leaderToFollow is not null && ReferenceEquals(leaderToFollow.CurrentMap, map))
             {
-                await this.TravelTowardAsync(map, leaderToFollow.Position, cancellationToken).ConfigureAwait(false);
+                await this.TravelTowardAsync(map, heldPosition ?? leaderToFollow.Position, cancellationToken).ConfigureAwait(false);
                 return;
             }
 
@@ -1786,6 +1815,12 @@ internal sealed class BotNavigator : AsyncDisposable
         {
             if (await this.TryHandleCrossMapLeaderFollowAsync(map, leaderToFollow, cancellationToken).ConfigureAwait(false))
             {
+                return;
+            }
+
+            if (heldPosition is { } position)
+            {
+                await this.HoldPositionAsync(map, position, cancellationToken).ConfigureAwait(false);
                 return;
             }
 
@@ -2460,7 +2495,9 @@ internal sealed class BotNavigator : AsyncDisposable
 
         // ... and otherwise close in on the nearest opposition instead of idling at the entrance
         // when the wave spawned (or the Chaos Castle crowd moved) beyond the combat range.
-        if (!map.GetAttackablesInRange(this._player.Position, TravelStopRange).Any(this.IsEventTarget)
+        // A companion which was told to follow without fighting stays with its leader.
+        if (BotCompanionship.GetActive(this._player)?.Order != BotCompanionOrder.Follow
+            && !map.GetAttackablesInRange(this._player.Position, TravelStopRange).Any(this.IsEventTarget)
             && this.TryFindNearestEventTargetGround(map, out var ground))
         {
             await this.TravelTowardAsync(map, ground, cancellationToken).ConfigureAwait(false);
