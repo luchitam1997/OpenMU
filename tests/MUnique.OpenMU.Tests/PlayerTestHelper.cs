@@ -148,6 +148,7 @@ public static class PlayerTestHelper
         characterMock.Setup(c => c.LearnedSkills).Returns(new List<SkillEntry>());
         characterMock.Setup(c => c.Attributes).Returns(new List<StatAttribute>());
         characterMock.Setup(c => c.DropItemGroups).Returns(new List<DropItemGroup>());
+        characterMock.Setup(c => c.BotCompanions).Returns(new List<BotCompanion>());
 
         var inventoryMock = new Mock<ItemStorage>();
         inventoryMock.SetupAllProperties();

@@ -9671,5 +9671,137 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized InitialItem_Duration_Description text.</summary>
         public static string InitialItem_Duration_Description => ResourceManager.GetString("InitialItem_Duration_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionPlugIn_Name text.</summary>
+        public static string BotCompanionPlugIn_Name => ResourceManager.GetString("BotCompanionPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionPlugIn_Description text.</summary>
+        public static string BotCompanionPlugIn_Description => ResourceManager.GetString("BotCompanionPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized CompanionChatCommandPlugIn_Name text.</summary>
+        public static string CompanionChatCommandPlugIn_Name => ResourceManager.GetString("CompanionChatCommandPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized CompanionChatCommandPlugIn_Description text.</summary>
+        public static string CompanionChatCommandPlugIn_Description => ResourceManager.GetString("CompanionChatCommandPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_MaximumCompanions_Name text.</summary>
+        public static string BotCompanionConfiguration_MaximumCompanions_Name => ResourceManager.GetString("BotCompanionConfiguration_MaximumCompanions_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_MaximumCompanions_Description text.</summary>
+        public static string BotCompanionConfiguration_MaximumCompanions_Description => ResourceManager.GetString("BotCompanionConfiguration_MaximumCompanions_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_KillsPerAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_KillsPerAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_KillsPerAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_KillsPerAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_KillsPerAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_KillsPerAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BossAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_BossAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_BossAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BossAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_BossAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_BossAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BossMonsterNumbers_Name text.</summary>
+        public static string BotCompanionConfiguration_BossMonsterNumbers_Name => ResourceManager.GetString("BotCompanionConfiguration_BossMonsterNumbers_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BossMonsterNumbers_Description text.</summary>
+        public static string BotCompanionConfiguration_BossMonsterNumbers_Description => ResourceManager.GetString("BotCompanionConfiguration_BossMonsterNumbers_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_EventAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_EventAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_EventAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_EventAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_EventAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_EventAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_DeathAffinityLoss_Name text.</summary>
+        public static string BotCompanionConfiguration_DeathAffinityLoss_Name => ResourceManager.GetString("BotCompanionConfiguration_DeathAffinityLoss_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_DeathAffinityLoss_Description text.</summary>
+        public static string BotCompanionConfiguration_DeathAffinityLoss_Description => ResourceManager.GetString("BotCompanionConfiguration_DeathAffinityLoss_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CompanionAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_CompanionAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_CompanionAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CompanionAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_CompanionAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_CompanionAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_ComradeAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_ComradeAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_ComradeAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_ComradeAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_ComradeAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_ComradeAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_SoulmateAffinity_Name text.</summary>
+        public static string BotCompanionConfiguration_SoulmateAffinity_Name => ResourceManager.GetString("BotCompanionConfiguration_SoulmateAffinity_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_SoulmateAffinity_Description text.</summary>
+        public static string BotCompanionConfiguration_SoulmateAffinity_Description => ResourceManager.GetString("BotCompanionConfiguration_SoulmateAffinity_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_LootCourtesy_Name text.</summary>
+        public static string BotCompanionConfiguration_LootCourtesy_Name => ResourceManager.GetString("BotCompanionConfiguration_LootCourtesy_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_LootCourtesy_Description text.</summary>
+        public static string BotCompanionConfiguration_LootCourtesy_Description => ResourceManager.GetString("BotCompanionConfiguration_LootCourtesy_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CallWords_Name text.</summary>
+        public static string BotCompanionConfiguration_CallWords_Name => ResourceManager.GetString("BotCompanionConfiguration_CallWords_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CallWords_Description text.</summary>
+        public static string BotCompanionConfiguration_CallWords_Description => ResourceManager.GetString("BotCompanionConfiguration_CallWords_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_FollowWords_Name text.</summary>
+        public static string BotCompanionConfiguration_FollowWords_Name => ResourceManager.GetString("BotCompanionConfiguration_FollowWords_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_FollowWords_Description text.</summary>
+        public static string BotCompanionConfiguration_FollowWords_Description => ResourceManager.GetString("BotCompanionConfiguration_FollowWords_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_FightWords_Name text.</summary>
+        public static string BotCompanionConfiguration_FightWords_Name => ResourceManager.GetString("BotCompanionConfiguration_FightWords_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_FightWords_Description text.</summary>
+        public static string BotCompanionConfiguration_FightWords_Description => ResourceManager.GetString("BotCompanionConfiguration_FightWords_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_HoldWords_Name text.</summary>
+        public static string BotCompanionConfiguration_HoldWords_Name => ResourceManager.GetString("BotCompanionConfiguration_HoldWords_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_HoldWords_Description text.</summary>
+        public static string BotCompanionConfiguration_HoldWords_Description => ResourceManager.GetString("BotCompanionConfiguration_HoldWords_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_LootWords_Name text.</summary>
+        public static string BotCompanionConfiguration_LootWords_Name => ResourceManager.GetString("BotCompanionConfiguration_LootWords_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_LootWords_Description text.</summary>
+        public static string BotCompanionConfiguration_LootWords_Description => ResourceManager.GetString("BotCompanionConfiguration_LootWords_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_ComingLines_Name text.</summary>
+        public static string BotCompanionConfiguration_ComingLines_Name => ResourceManager.GetString("BotCompanionConfiguration_ComingLines_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_ComingLines_Description text.</summary>
+        public static string BotCompanionConfiguration_ComingLines_Description => ResourceManager.GetString("BotCompanionConfiguration_ComingLines_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BusyLines_Name text.</summary>
+        public static string BotCompanionConfiguration_BusyLines_Name => ResourceManager.GetString("BotCompanionConfiguration_BusyLines_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_BusyLines_Description text.</summary>
+        public static string BotCompanionConfiguration_BusyLines_Description => ResourceManager.GetString("BotCompanionConfiguration_BusyLines_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_StrangerLines_Name text.</summary>
+        public static string BotCompanionConfiguration_StrangerLines_Name => ResourceManager.GetString("BotCompanionConfiguration_StrangerLines_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_StrangerLines_Description text.</summary>
+        public static string BotCompanionConfiguration_StrangerLines_Description => ResourceManager.GetString("BotCompanionConfiguration_StrangerLines_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_OrderLines_Name text.</summary>
+        public static string BotCompanionConfiguration_OrderLines_Name => ResourceManager.GetString("BotCompanionConfiguration_OrderLines_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_OrderLines_Description text.</summary>
+        public static string BotCompanionConfiguration_OrderLines_Description => ResourceManager.GetString("BotCompanionConfiguration_OrderLines_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CloserLines_Name text.</summary>
+        public static string BotCompanionConfiguration_CloserLines_Name => ResourceManager.GetString("BotCompanionConfiguration_CloserLines_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BotCompanionConfiguration_CloserLines_Description text.</summary>
+        public static string BotCompanionConfiguration_CloserLines_Description => ResourceManager.GetString("BotCompanionConfiguration_CloserLines_Description", resourceCulture)!;
     }
 }

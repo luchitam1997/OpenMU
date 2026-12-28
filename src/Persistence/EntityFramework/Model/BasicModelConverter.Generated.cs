@@ -58,6 +58,7 @@ internal sealed class BasicModelConverter
             AttributeRelationship value => this.Convert(value),
             AttributeRequirement value => this.Convert(value),
             BattleZoneDefinition value => this.Convert(value),
+            BotCompanion value => this.Convert(value),
             Buff value => this.Convert(value),
             CashShopCoinGrant value => this.Convert(value),
             CashShopConfiguration value => this.Convert(value),
@@ -397,6 +398,22 @@ internal sealed class BasicModelConverter
         target.Ground = (MUnique.OpenMU.DataModel.Configuration.Rectangle)this.ConvertObject(source.Ground)!;
         target.LeftGoal = (MUnique.OpenMU.DataModel.Configuration.Rectangle)this.ConvertObject(source.LeftGoal)!;
         target.RightGoal = (MUnique.OpenMU.DataModel.Configuration.Rectangle)this.ConvertObject(source.RightGoal)!;
+        return target;
+    }
+
+    private BasicModel.BotCompanion Convert(BotCompanion source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.BotCompanion)converted;
+        }
+
+        var target = new BasicModel.BotCompanion();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.BotName = source.BotName;
+        target.Affinity = source.Affinity;
+        target.MetAt = source.MetAt;
         return target;
     }
 
@@ -889,6 +906,14 @@ internal sealed class BasicModelConverter
             foreach (var item in waitingItemsItems)
             {
                 target.WaitingItems.Add((MUnique.OpenMU.DataModel.Entities.WaitingItem)this.ConvertObject(item)!);
+            }
+        }
+
+        if (source.BotCompanions is { } botCompanionsItems)
+        {
+            foreach (var item in botCompanionsItems)
+            {
+                target.BotCompanions.Add((MUnique.OpenMU.DataModel.Entities.BotCompanion)this.ConvertObject(item)!);
             }
         }
 

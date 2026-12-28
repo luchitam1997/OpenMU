@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
     public partial class EntityDataContextModel
     {
         private EntityDataContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("b490d233-4e0f-40c9-ac2e-61e8aa51ca57"), entityTypeCount: 138)
+            : base(skipDetectChanges: false, modelId: new Guid("5963ec23-75c5-48dc-8640-621fe446601e"), entityTypeCount: 139)
         {
         }
 
@@ -28,6 +28,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             var attributeRelationship = AttributeRelationshipEntityType.Create(this);
             var attributeRequirement = AttributeRequirementEntityType.Create(this);
             var battleZoneDefinition = BattleZoneDefinitionEntityType.Create(this);
+            var botCompanion = BotCompanionEntityType.Create(this);
             var buff = BuffEntityType.Create(this);
             var cashShopCoinGrant = CashShopCoinGrantEntityType.Create(this);
             var cashShopConfiguration = CashShopConfigurationEntityType.Create(this);
@@ -182,6 +183,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             BattleZoneDefinitionEntityType.CreateForeignKey1(battleZoneDefinition, rectangle);
             BattleZoneDefinitionEntityType.CreateForeignKey2(battleZoneDefinition, rectangle);
             BattleZoneDefinitionEntityType.CreateForeignKey3(battleZoneDefinition, rectangle);
+            BotCompanionEntityType.CreateForeignKey1(botCompanion, character);
             BuffEntityType.CreateForeignKey1(buff, magicEffectDefinition);
             BuffEntityType.CreateForeignKey2(buff, monsterDefinition);
             CashShopCoinGrantEntityType.CreateForeignKey1(cashShopCoinGrant, account);
@@ -440,6 +442,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             AttributeRelationshipEntityType.CreateAnnotations(attributeRelationship);
             AttributeRequirementEntityType.CreateAnnotations(attributeRequirement);
             BattleZoneDefinitionEntityType.CreateAnnotations(battleZoneDefinition);
+            BotCompanionEntityType.CreateAnnotations(botCompanion);
             BuffEntityType.CreateAnnotations(buff);
             CashShopCoinGrantEntityType.CreateAnnotations(cashShopCoinGrant);
             CashShopConfigurationEntityType.CreateAnnotations(cashShopConfiguration);

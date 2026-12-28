@@ -218,6 +218,12 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
             return;
         }
 
+        if (Bots.BotCompanionship.GetActive(this._player)?.Order == Bots.BotCompanionOrder.Follow)
+        {
+            // The player told the bot to follow without fighting.
+            return;
+        }
+
         await this._combatHandler.PerformAttackAsync().ConfigureAwait(false);
     }
 

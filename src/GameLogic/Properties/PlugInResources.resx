@@ -2651,4 +2651,136 @@
   <data name="InitialItem_Duration_Description" xml:space="preserve">
     <value>The time for which the item is usable, starting when the character is created. 0 means that the item doesn't expire. A time-limited item can't be traded or stored, and it stays in the inventory without effect when it expired.</value>
   </data>
+  <data name="BotCompanionPlugIn_Name" xml:space="preserve">
+    <value>Bot companions</value>
+  </data>
+  <data name="BotCompanionPlugIn_Description" xml:space="preserve">
+    <value>Bots which join the party of a player become companions of the character: they get closer by hunting together, come when they are called with a whisper, and follow orders in the party chat.</value>
+  </data>
+  <data name="CompanionChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Companion chat command</value>
+  </data>
+  <data name="CompanionChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Handles the chat command '/companion'. Lists the bot companions of the character, or removes one with '/companion remove &lt;name&gt;'.</value>
+  </data>
+  <data name="BotCompanionConfiguration_MaximumCompanions_Name" xml:space="preserve">
+    <value>Maximum companions</value>
+  </data>
+  <data name="BotCompanionConfiguration_MaximumCompanions_Description" xml:space="preserve">
+    <value>How many bot companions a character can have.</value>
+  </data>
+  <data name="BotCompanionConfiguration_KillsPerAffinity_Name" xml:space="preserve">
+    <value>Kills per affinity point</value>
+  </data>
+  <data name="BotCompanionConfiguration_KillsPerAffinity_Description" xml:space="preserve">
+    <value>How many monsters the party has to kill for one point of affinity. 0 gives none for kills.</value>
+  </data>
+  <data name="BotCompanionConfiguration_BossAffinity_Name" xml:space="preserve">
+    <value>Affinity for a boss</value>
+  </data>
+  <data name="BotCompanionConfiguration_BossAffinity_Description" xml:space="preserve">
+    <value>The affinity a companion gains when the party killed a boss.</value>
+  </data>
+  <data name="BotCompanionConfiguration_BossMonsterNumbers_Name" xml:space="preserve">
+    <value>Boss monster numbers</value>
+  </data>
+  <data name="BotCompanionConfiguration_BossMonsterNumbers_Description" xml:space="preserve">
+    <value>The comma-separated numbers of the monsters which count as boss.</value>
+  </data>
+  <data name="BotCompanionConfiguration_EventAffinity_Name" xml:space="preserve">
+    <value>Affinity for an event</value>
+  </data>
+  <data name="BotCompanionConfiguration_EventAffinity_Description" xml:space="preserve">
+    <value>The affinity a companion gains for a mini game it finished together with the player.</value>
+  </data>
+  <data name="BotCompanionConfiguration_DeathAffinityLoss_Name" xml:space="preserve">
+    <value>Affinity loss by death</value>
+  </data>
+  <data name="BotCompanionConfiguration_DeathAffinityLoss_Description" xml:space="preserve">
+    <value>The affinity a companion loses when it dies in the party of the player, outside of a mini game.</value>
+  </data>
+  <data name="BotCompanionConfiguration_CompanionAffinity_Name" xml:space="preserve">
+    <value>Affinity of a companion</value>
+  </data>
+  <data name="BotCompanionConfiguration_CompanionAffinity_Description" xml:space="preserve">
+    <value>The affinity from which on the bot comes when it is called, and follows orders.</value>
+  </data>
+  <data name="BotCompanionConfiguration_ComradeAffinity_Name" xml:space="preserve">
+    <value>Affinity of a comrade</value>
+  </data>
+  <data name="BotCompanionConfiguration_ComradeAffinity_Description" xml:space="preserve">
+    <value>The affinity from which on the bot leaves excellent and ancient gear which the player can wear to the player.</value>
+  </data>
+  <data name="BotCompanionConfiguration_SoulmateAffinity_Name" xml:space="preserve">
+    <value>Affinity of a soulmate</value>
+  </data>
+  <data name="BotCompanionConfiguration_SoulmateAffinity_Description" xml:space="preserve">
+    <value>The affinity of the closest level.</value>
+  </data>
+  <data name="BotCompanionConfiguration_LootCourtesy_Name" xml:space="preserve">
+    <value>Loot courtesy</value>
+  </data>
+  <data name="BotCompanionConfiguration_LootCourtesy_Description" xml:space="preserve">
+    <value>How long a companion leaves jewels, excellent and ancient items on the ground, so that the player can take them first.</value>
+  </data>
+  <data name="BotCompanionConfiguration_CallWords_Name" xml:space="preserve">
+    <value>Words to call</value>
+  </data>
+  <data name="BotCompanionConfiguration_CallWords_Description" xml:space="preserve">
+    <value>The comma-separated whispers which call a companion into the party. Case, punctuation and diacritics are ignored.</value>
+  </data>
+  <data name="BotCompanionConfiguration_FollowWords_Name" xml:space="preserve">
+    <value>Words to follow</value>
+  </data>
+  <data name="BotCompanionConfiguration_FollowWords_Description" xml:space="preserve">
+    <value>The comma-separated messages in the party chat which make the companions follow without fighting.</value>
+  </data>
+  <data name="BotCompanionConfiguration_FightWords_Name" xml:space="preserve">
+    <value>Words to fight</value>
+  </data>
+  <data name="BotCompanionConfiguration_FightWords_Description" xml:space="preserve">
+    <value>The comma-separated messages in the party chat which make the companions fight again.</value>
+  </data>
+  <data name="BotCompanionConfiguration_HoldWords_Name" xml:space="preserve">
+    <value>Words to hold</value>
+  </data>
+  <data name="BotCompanionConfiguration_HoldWords_Description" xml:space="preserve">
+    <value>The comma-separated messages in the party chat which make the companions stay where they are.</value>
+  </data>
+  <data name="BotCompanionConfiguration_LootWords_Name" xml:space="preserve">
+    <value>Words to loot</value>
+  </data>
+  <data name="BotCompanionConfiguration_LootWords_Description" xml:space="preserve">
+    <value>The comma-separated messages in the party chat which allow the companions to pick up valuable items at once.</value>
+  </data>
+  <data name="BotCompanionConfiguration_ComingLines_Name" xml:space="preserve">
+    <value>Lines when coming</value>
+  </data>
+  <data name="BotCompanionConfiguration_ComingLines_Description" xml:space="preserve">
+    <value>What a companion whispers when it comes. Placeholder: {player}.</value>
+  </data>
+  <data name="BotCompanionConfiguration_BusyLines_Name" xml:space="preserve">
+    <value>Lines when busy</value>
+  </data>
+  <data name="BotCompanionConfiguration_BusyLines_Description" xml:space="preserve">
+    <value>What a companion whispers when it has no time to come. Placeholder: {player}.</value>
+  </data>
+  <data name="BotCompanionConfiguration_StrangerLines_Name" xml:space="preserve">
+    <value>Lines of a stranger</value>
+  </data>
+  <data name="BotCompanionConfiguration_StrangerLines_Description" xml:space="preserve">
+    <value>What a bot answers when a player it does not know well enough calls it or gives it an order. Placeholder: {player}.</value>
+  </data>
+  <data name="BotCompanionConfiguration_OrderLines_Name" xml:space="preserve">
+    <value>Lines for an order</value>
+  </data>
+  <data name="BotCompanionConfiguration_OrderLines_Description" xml:space="preserve">
+    <value>What one companion says in the party chat when it got an order. Placeholder: {player}.</value>
+  </data>
+  <data name="BotCompanionConfiguration_CloserLines_Name" xml:space="preserve">
+    <value>Lines when getting closer</value>
+  </data>
+  <data name="BotCompanionConfiguration_CloserLines_Description" xml:space="preserve">
+    <value>What a companion says in the party chat when it reached the next level of affinity. Placeholder: {player}.</value>
+  </data>
 </root>

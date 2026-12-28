@@ -139,6 +139,12 @@ public class OfflinePlayer : Player
     internal Bots.PendingPartyInvite? PendingPartyInvite { get; set; }
 
     /// <summary>
+    /// Gets or sets the companionship with the player whose party this bot joined last. Use
+    /// <see cref="Bots.BotCompanionship.GetActive"/> to know whether it currently applies.
+    /// </summary>
+    internal Bots.BotCompanionship? Companionship { get; set; }
+
+    /// <summary>
     /// Gets or sets the hunting ground or target this bot has claimed, or <c>null</c> if it has none.
     /// Maintained by <see cref="Bots.BotNavigator"/>; independent bots use it to avoid farming each
     /// other's spot. The claim survives short errands such as shopping, so the bot can return to it.

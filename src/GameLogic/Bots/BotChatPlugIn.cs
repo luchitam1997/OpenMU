@@ -263,6 +263,12 @@ public class BotChatPlugIn
     /// <inheritdoc />
     public void WhisperMessageReceived(Player sender, Player receiver, string message, CancelEventArgs cancelEventArgs)
     {
+        if (sender.GameContext.FeaturePlugIns.GetPlugIn<BotCompanionPlugIn>()?.IsCall(sender, receiver, message) == true)
+        {
+            // The bot answers it as companion.
+            return;
+        }
+
         // A bot which answered the sender's party search waits for the meeting place - that whisper is
         // part of a conversation the player started, so it's always answered.
         if (this.Configuration is { } partyConfiguration
@@ -1208,7 +1214,8 @@ public class BotChatPlugIn
     /// </summary>
     private void AnswerInParty(Player sender, string senderName, string message, BotChatConfiguration configuration)
     {
-        if (sender.Party is not { } party)
+        if (sender.Party is not { } party
+            || sender.GameContext.FeaturePlugIns.GetPlugIn<BotCompanionPlugIn>()?.IsOrder(sender, message) == true)
         {
             return;
         }
